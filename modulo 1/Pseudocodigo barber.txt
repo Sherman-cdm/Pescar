@@ -1,0 +1,140 @@
+Gestion de Barberias
+
+ Inicio
+   #Declaracion de variables#
+    Definir nombreCliente, telefonoCliente, servicioSeleccionado Como Texto
+    Definir fechaTurno, codigoCupon, respuestaServicio, metodoPago, mensajeWhatsApp Como Texto
+    Definir horaTurno, precioBase, duracionMinutos, descuento, precioFinal, cupoDisponible Como Numero
+    Definir turnoConfirmado, pagoAprobado, siguienteHoraBloqueada Como Booleano
+   #el inicio del usuario#
+    cupoDisponible <- 1
+    turnoConfirmado <- Falso
+    pagoAprobado <- Falso
+    siguienteHoraBloqueada <- Falso
+    precioBase <- 0
+    duracionMinutos <- 0
+    servicioSeleccionado <- ""
+
+   #Datos
+    Escribir " RESERVA DE TURNOS - BARBERÍA "
+    Escribir "Ingrese su nombre y apellido:"
+    Leer nombreCliente
+
+    Escribir "Ingrese su teléfono:"
+    Leer telefonoCliente
+
+    Escribir "Ingrese la fecha del turno:"
+    Leer fechaTurno
+
+    Escribir "Ingrese la hora del turno (entre 10am y 20pm):"
+    Leer horaTurno
+
+   #Valida hora y si tiene cupon
+    Si (horaTurno >= 10am) Y (horaTurno <= 20pm) Y (cupoDisponible > 0):Entonces
+                                                                                                   #       #Valida hora y si tiene cupon
+                                                                                                      Si (horaTurno >= 10am) Y (horaTurno <= 20pm) Y (cupoDisponible > 0):
+                                                                                                         Si (cupoDisponible == 1) entonces (PrecioBase == PrecioBase * 0.20): #
+
+                                                                                                                           ((Posible error ver bien))
+
+   #Selección de Servicios Combinables
+
+        Escribir "¿Desea Corte ($14000 - 45 min)? (S/N):"
+        Leer respuestaServicio
+        Si (respuestaServicio == "S") O (respuestaServicio == "s") Entonces
+            precioBase <- precioBase + 14000
+            duracionMinutos <- duracionMinutos + 45
+            servicioSeleccionado <- servicioSeleccionado + "Corte "
+        FinSi
+
+        Escribir "¿Desea Barba ($5000 - 30 min)? (S/N):"
+        Leer respuestaServicio
+        Si (respuestaServicio == "S") O (respuestaServicio == "s") Entonces
+            precioBase <- precioBase + 5000
+            duracionMinutos <- duracionMinutos + 30
+            servicioSeleccionado <- servicioSeleccionado + "Barba "
+        FinSi
+
+        Escribir "¿Desea Ceja ($2000 - 15 min)? (S/N):"
+        Leer respuestaServicio
+        Si (respuestaServicio == "S") O (respuestaServicio == "s") Entonces
+            precioBase <- precioBase + 2000
+            duracionMinutos <- duracionMinutos + 15
+            servicioSeleccionado <- servicioSeleccionado + "Ceja "
+        FinSi
+
+        Escribir "¿Desea Global ($40000 - 120 min)? (S/N):"
+        Leer respuestaServicio
+        Si (respuestaServicio == "S") O (respuestaServicio == "s") Entonces
+            precioBase <- precioBase + 40000
+            duracionMinutos <- duracionMinutos + 120
+            servicioSeleccionado <- servicioSeleccionado + "Global "
+        FinSi
+
+       #. Cálculo de Tiempo y Bloqueo de Siguiente Hora
+        Si duracionMinutos > 60 Entonces
+            siguienteHoraBloqueada <- Verdadero
+            Escribir "El turno supera los 60 minutos: se bloqueará también el horario de las ", horaTurno + 1, ":00 hs."
+        FinSi
+
+        #. Validación de Servicio Seleccionado
+        Si precioBase > 0 Entonces
+
+         # Lectura y Validación de Cupón
+            Escribir "Ingrese código de cupón promocional (o presione Enter para omitir):"
+            Leer codigoCupon
+
+            Si codigoCupon == "PROMO20" Entonces
+                descuento <- precioBase * 0.20
+                precioFinal <- precioBase - descuento
+                Escribir "Cupón PROMO20 aplicado: 20% de descuento."
+            Sino
+                descuento <- 0
+                precioFinal <- precioBase
+                Escribir "Continuando sin promoción."
+            FinSi
+
+           #. Elección de Método de Pago: Mercado Pago o Efectivo
+            Escribir "Total a abonar:", precioFinal
+            Escribir "Seleccione método de pago: [1] Mercado Pago | [2] Efectivo"
+            Leer metodoPago
+
+            Si metodoPago == "1" Entonces
+                ** Redirección y validación en Mercado Pago
+                Escribir "Redirigiendo a Mercado Pago por el monto", precioFinal, "..."
+                Escribir "Pago aprobado en Mercado Pago? (Verdadero/Falso):"
+                Leer pagoAprobado
+
+                Si pagoAprobado == Verdadero Entonces
+                    turnoConfirmado <- Verdadero
+                Sino
+                    Escribir "Pago rechazado. Reserva no confirmada."
+                FinSi
+            Sino
+                  **Pago en efectivo en el local**
+                Escribir "Seleccionó pagar en efectivo en el local."
+                turnoConfirmado <- Verdadero
+            FinSi
+
+            # Confirmación, Registro y Redirección a WhatsApp
+            Si turnoConfirmado == Verdadero Entonces
+                mensajeWhatsApp <- "Hola! Soy " + nombreCliente + ". Reservé " + servicioSeleccionado + "para el " + fechaTurno + " a las " +(horaTurno) + ":00 hs. Total:" + precioFinal)
+
+              
+                Escribir "Guardando reserva en base de datos..."
+                Escribir "Reserva Confirmada para ", nombreCliente, " - Total:", precioFinal
+                Escribir "Servicios: ", servicioSeleccionado, "(", duracionMinutos, " min)"
+                Escribir "Redirigiendo a WhatsApp con el mensaje:"
+                Escribir mensajeWhatsApp
+
+            FinSi
+
+        Sino
+            Escribir "Debe elegir al menos un servicio."
+        FinSi
+
+    Sino
+        Escribir "Horario no disponible. Atención de 10am a 20pm hs."
+    FinSi
+
+FinAlgoritmo
