@@ -1,5 +1,4 @@
-// Gestion de Barberias
-// Traducción directa de: modulo 1/Pseudocodigo barber.txt
+// Gestion de Barberia
 
 const readline = require("readline");
 
